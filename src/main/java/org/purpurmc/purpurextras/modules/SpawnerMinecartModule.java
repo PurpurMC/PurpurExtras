@@ -24,7 +24,7 @@ public class SpawnerMinecartModule implements PurpurExtrasModule, Listener {
 
     @Override
     public boolean shouldEnable() {
-        return PurpurExtras.getPurpurConfig().getBoolean("settings.spawner-minecart.enabled", false);
+        return PurpurExtras.getPurpurConfig().getBoolean("settings.modify-spawner-minecart-with-mob-eggs.enabled", false);
     }
 
     @EventHandler(priority = EventPriority.NORMAL)
@@ -72,6 +72,7 @@ public class SpawnerMinecartModule implements PurpurExtrasModule, Listener {
             return null;
         }
 
+        // note: this only catches overrides. defaults will not be read from here
         if (item.getItemMeta() instanceof SpawnEggMeta eggMeta) {
             if (eggMeta.getCustomSpawnedType() != null) {
                 return eggMeta.getCustomSpawnedType();
